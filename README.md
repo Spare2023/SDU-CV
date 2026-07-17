@@ -2,6 +2,10 @@
 
 > 本模板基于 CSW33 的 BSD 3-Clause 开源简历模板二次开发，并参考了 [LeyuDame/BNUCV](https://github.com/LeyuDame/BNUCV) 的 BNU LaTeX 简历模板代码。原模板版权归 CSW33 所有，本修改版同样以 BSD 3-Clause 协议发布（详见 [LICENSE](./LICENSE)）。
 
+## 主要改动（相对原模板）
+
+- **主题色**：由原先的蓝色（NPU Blue）更换为「山大红」 `RGB(156, 12, 19)`，对应 LaTeX 颜色变量 `\SDU_Red`，应用于页眉页脚、校徽背景、章节图标等所有品牌元素。
+
 # 编译方式及注意事项
 
 - 记得看[tex文件](./example-main.tex)开头的前言。
