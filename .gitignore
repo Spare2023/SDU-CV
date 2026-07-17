@@ -1,1 +1,15 @@
 *.synctex.gz
+
+real/
+
+.workbuddy/
+
+*.aux
+*.log
+*.bbl
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk

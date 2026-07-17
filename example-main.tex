@@ -1,6 +1,7 @@
 \iffalse
 	前言：
 		参考自一个祖传的模板，以及https://github.com/LeyuDame/BNUCV/tree/main 上的BNU的latex简历模板中的代码。
+		本模板基于 CSW33 的 BSD 3-Clause 开源简历模板二次开发，并参考了上述 BNU LaTeX 简历模板。原模板版权归 CSW33 所有；本修改版同样以 BSD 3-Clause 协议发布，版权信息详见 LICENSE 与 README。
 		注意要用XeLaTeX编译链进行编译，且要进行三次编译才能显示照片。问就是LaTeX的锅。
 		vscode+latex的话，配置的json中"latex-workshop.latex.recipes"添加：
 		{
@@ -66,7 +67,7 @@
 %							记得改这里							%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 % 学院
-\newcommand{\configSchool}{电子信息学院 | School of Electronics And Information}
+\newcommand{\configSchool}{数学学院 | School of Mathematics} % 可改成：山东大学XX学院 | School of XX
 % 也可以不写英语
 %\newcommand{\school}{电子信息学院}
 % 联系方式
@@ -77,7 +78,7 @@
     \scriptsize         % 这比上面的再小一号
     \textcolor{white}
     {
-        \faEnvelope \quad \href{mailto:xxxx@mail.nwpu.edu.cn}{xxxx@mail.nwpu.edu.cn}    % 邮箱，前面的超链接可以直达邮箱软件
+        \faEnvelope \quad \href{mailto:xxxx@sdu.edu.cn}{xxxx@sdu.edu.cn}    % 邮箱，前面的超链接可以直达邮箱软件
         \hspace{4em}    % 这里可以调间距
         \faWeixin \quad xxxxxxxxxxxxx               % 微信
         \hspace{4em}    % 这里可以调间距
@@ -105,28 +106,26 @@
     \begin{tikzpicture}[remember picture, overlay]
         % 背景
 		\node[opacity=0.05](background) at(current page.center){
-			\includegraphics[width=0.7\paperwidth, keepaspectratio]{images/npu_logo_big.png}
+			\includegraphics[width=0.7\paperwidth, keepaspectratio]{images/sdu_logo_big.png}
 		};
-        % 页眉
+        % 页眉条
         \node[anchor=north, inner sep=0pt](header) at (current page.north){
-			\includegraphics[width=\paperwidth]{images/header.png}
-		};
+            \includegraphics[width=\paperwidth]{images/footer_header.jpg}
+        };
         % 校徽
-		\node[anchor=west](school_logo) at (header.west){
-			\hspace{0.5cm}
-			\includegraphics[width=0.25\textwidth]{images/npu_logo_2.png}
+		\node[anchor=west](school_logo) at ([xshift=0.5cm, yshift=-0.8cm]current page.north west){
+			\includegraphics[width=0.25\textwidth]{images/sdu_logo_2.png}
 		};
         % 学院名
-		\node[anchor=east](school_name) at(header.east){
+		\node[anchor=east](school_name) at ([xshift=-0.5cm, yshift=-0.8cm]current page.north east){
 			\textcolor{white}{\textbf{\configSchool}}
-			\hspace{0.5cm}
 		};
-        % 页脚
+        % 页脚条（窄）
         \node[anchor=south, inner sep=0pt](footer) at (current page.south){
-			\includegraphics[width=\paperwidth]{images/footer.png}
-		};
+            \includegraphics[width=\paperwidth, height=1.2cm]{images/footer_header.jpg}
+        };
         % 联系方式
-        \node[anchor=center] at(footer.center){\configContact};
+        \node[anchor=center] at ([yshift=0.6cm]current page.south){\configContact};
 	\end{tikzpicture}
 }
 
@@ -154,7 +153,7 @@
   {\LARGE\bfseries\raggedright} 		    % 字体改为LARGE，bold，左对齐
   {}{0em}                      			    % 可用于添加全局标题前缀
   {}                           			    % 可用于添加代码
-  [{\color{NPU_Blue}\titlerule}]            % 标题下方加一条线
+  [{\color{SDU_Red}\titlerule}]            % 标题下方加一条线
 \titlespacing*{\section}{0cm}{*1.2}{*1.5}	% 标题左边留白，上方1.2倍，下方1.2倍
 
 % 二级标题
@@ -187,7 +186,7 @@
 
 % 主题色
 % 西工大蓝
-\definecolor{NPU_Blue}{RGB}{0, 80, 158}
+\definecolor{SDU_Red}{RGB}{156, 12, 19}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %							正文开始							%
@@ -204,7 +203,7 @@
     \begin{tikzpicture}[remember picture, overlay]
         % 注意这里opacity=0不要改，这里主要是启动了tikz的透明度功能
         \node[opacity=0](background) at(current page.center){
-            \includegraphics[width=0.7\paperwidth, keepaspectratio]{images/npu_logo_big.png}
+            \includegraphics[width=0.7\paperwidth, keepaspectratio]{images/sdu_logo_big.png}
         };
     \end{tikzpicture}
     %%%%%%%%%%%%%%%% 这段别删，这个段莫名其妙解决了一个大bug %%%%%%%%%%%%%%%%
@@ -214,10 +213,10 @@
     \begin{figure}[h]
         % 左半边，信息，比例占行宽87%，可以自己调
         \begin{minipage}{0.87\textwidth}
-            \section{\makebox[\widthof{\faUser}][c]{\color{NPU_Blue}{\faUser}}\quad 个人信息}
+            \section{\makebox[\widthof{\faUser}][c]{\color{SDU_Red}{\faUser}}\quad 个人信息}
             \begin{tabularx}{\linewidth}{p{\widthof{出生日期:}}Xp{\widthof{政治面貌:}}X}
-                姓名: & 叁叁 & 性别: & 男 \\
-                出生日期: & 2003年11月18日 & 政治面貌: & 党员 \\
+                姓名: & 张三 & 性别: & 男 \\
+                出生日期: & 2003年1月1日 & 政治面貌: & 共青团员 \\
                     
                 %% 想多加几行的话，就按上面的格式自行补充
                 %% 想加粗的话\textbf{}
@@ -236,20 +235,20 @@
 
 	% 教育背景
     	% \faGraduationCap这类\fa开头的都是font awesome里的logo，想换成其他logo的话，可以看一下附带的fontawsome.pdf，自行替换。
-		% \section{\makebox[\widthof{     这里！    }][c]{\color{NPU_Blue}{     和这里！    }}\quad 标题}
-	\section{\makebox[\widthof{\faGraduationCap}][c]{\color{NPU_Blue}{\faGraduationCap}}\quad 教育背景}
+		% \section{\makebox[\widthof{     这里！    }][c]{\color{SDU_Red}{     和这里！    }}\quad 标题}
+	\section{\makebox[\widthof{\faGraduationCap}][c]{\color{SDU_Red}{\faGraduationCap}}\quad 教育背景}
 	\vspace{-1em}
     \begin{table}[h!]
         \begin{tabularx}{\textwidth}{XXp{\widthof{2021年 -- 预计2025年7月毕业}}}
-            西北工业大学电子信息学院 & 电子信息工程 & 2021年 -- 预计2025年7月毕业\\
-            \textbf{GPA: 3.776/4.1} & \textbf{GPA排名: ??/??} & \textbf{综测排名: ??/??} \\
+            数学学院  & 数学与应用数学 & 2021年 -- 预计2025年7月毕业\\ % 改成你的学院，如：山东大学信息科学与工程学院
+            \textbf{GPA: 4.000/5.0} & \textbf{GPA排名: ??/??} & \textbf{综测排名: ??/??} \\
             % 这里哪个高就加粗哪个，哪个不想放就留白 =w= 比如你综测高GPA低，你就只放综测和综测排名就好。
         \end{tabularx}
     \end{table}
     % 已修课程，可以不放，最好还是放点对口的课
     {
         \small
-        已修课程：计算方法，机器视觉与人工智能，计算机视觉技术，语音信号处理，智能人机交互与视觉感知综合设计，遥感信息获取与处理导论，通信原理，高频电子线路
+        已修课程：数学分析，高等代数，常微分方程，复变函数，实变函数，泛函分析，抽象代数Ⅰ，微分流形，微分几何，偏微分方程，抽象代数Ⅱ
     }
 
 
@@ -259,39 +258,39 @@
         % \faLaptop 这是个笔记本电脑，适合计算机类
         % \faUsers 这是三个人，适合商科
         % 小技巧，老师想看的重点加粗，比如商科类的一般更想看到数字，工科类的更想看到技术
-    \section{\makebox[\widthof{\faCogs}][c]{\color{NPU_Blue}{\faCogs}}\quad 项目经历}
+    \section{\makebox[\widthof{\faCogs}][c]{\color{SDU_Red}{\faCogs}}\quad 项目经历}
     \vspace{0.5em}              % subsection和section之间加一个0.5em会好看点
-    \subsection{APTX4869药物研发\hfill 国家级大创-优秀结题}
+    \subsection{示例项目一：智能图像识别系统研发\hfill 国家级大创-优秀结题}
     
     \textbf{第一负责人} \hfill 2022年7月-2023年7月
     
-    主要负责药物的\textbf{前期研发，中期亲自试药和后期的投毒计划部署}与主要执行人员。成功将著名侦探\textbf{工藤新一}变成小孩摸样。药物的研发成功让\textbf{150万人}收益，最终盈利\textbf{3000万元}，效果图见图~\ref{fig: example_1}。
+    本条为示例内容。主要负责项目的\textbf{算法设计、模型训练与系统部署}，牵头完成从需求分析、方案设计到成果落地的全流程工作。项目最终顺利结题并获得良好评价，效果图见图~\ref{fig: example_1}。
     
     % 这是个工科类加粗的例子
     \vspace{1em}                % 这是换行用的
-    \subsection{Improving Multi-Modal Brain Tumor Detection with Contrastive Learning and CLIP Prompt Fine-Tuning \hfill EI会议-在投}
+    \subsection{示例项目二：基于深度学习的多模态数据分析方法研究\hfill EI会议-在投}
 
-    \textbf{学生独作} \hfill 2024年1月-2023年12月
+    \textbf{学生独作} \hfill 2023年1月-2023年12月
     
-    \textbf{（标题与内容由GPT乱编的，现实中应该没有这论文吧。。大概。）}\textbf{独自进行前期研究，实验验证和论文写作}。重点探索了将\textbf{多模态医学影像}（如MRI和CT）与\textbf{自然语言模型}相结合的方法，以提高脑肿瘤检测的准确性。成功将对比学习和Prompt Fine-Tuning技术应用于医学影像分析中，将模型在脑肿瘤检测任务中的性能提升到了\textbf{超越SOTA的水平}，特别是在 one-shot 场景下取得了显著的改进。
+    本条为示例内容。\textbf{独立完成前期调研、实验设计与论文撰写}，重点探索了将\textbf{多模态数据}（如图像与文本）与\textbf{深度学习模型}相结合的方法，以提升目标识别任务的准确性。在公开数据集上验证了所提方案的有效性，并在小样本场景下取得了较为明显的性能改进。
 
     % 不知道写啥好
     \vspace{1em}                % 这是换行用的
-    \subsection{基于阴间蓝牙通信系统的高速运转机器设计\hfill SCI期刊-二区在投}
+    \subsection{示例项目三：低功耗无线通信系统设计\hfill SCI期刊-二区在投}
         
-    \textbf{一作} \hfill 2023年12月-2024年1月
+    \textbf{第一作者} \hfill 2023年12月-2024年1月
     
-    你有这么\textbf{高速运转的机械}进入中国，进入我给出的原理，小时候。就是\textbf{研发人}，就是研发这个东西的原理是\textbf{阴间政权}管。你知道为什么有圣灵给它\textbf{运转仙位}？还有专门饲养这个？为什么地下产这种东西？他管的他是五世同堂旗下子孙。你以为我跟你闹着玩儿呢？你不警察吗？黄龙江一带全都\textbf{带蓝牙}。黄龙江我告诉你在阴间是是那个化名，化名我小舅，亲小舅，张学兰的那个嫡子、嫡孙。产品渲染图见图~\ref{fig: example_2}。
+    本条为示例内容。负责\textbf{通信模块的硬件选型与固件开发}，围绕低功耗场景优化了数据传输的稳定性与能耗表现，并搭建了完整的测试平台对系统性能进行验证。相关产品渲染图见图~\ref{fig: example_2}。
 
     % 在研的也能写
     % 课程大作业也能写，但是不要标明是大作业就行
     % 一个例子，别真写金工实习做榔头
     \vspace{1em}
-    \subsection{大国工匠-论锤子是怎么炼成的\hfill 工程项目-已完结}
+    \subsection{示例项目四：传统工艺与现代制造结合的产品设计\hfill 工程项目-已完结}
         
-    \textbf{主要技术负责人} \hfill 忘了日期
+    \textbf{主要技术负责人} \hfill 2023年3月-2023年9月
     
-    对古代中国工匠制作锤子的历史、工艺和技术进行深入研究，包括原材料的选择、工具的制作、锤子的设计和锻造工艺等方面。结合现代工艺技术和设计理念，探索如何将古代工匠的技艺与现代制造工艺相结合，以提高锤子的性能、品质和设计。通过实际制作锤子的过程，验证理论和技术的可行性，并对制作过程中的关键环节进行深入分析和总结，成品见图~\ref{fig: example_3}。
+    本条为示例内容。研究传统手工艺与现代制造技术的结合方式，涵盖原材料选择、工具设计与工艺流程优化等方面。通过实际制作与测试验证了方案的可行性，并对制作过程中的关键环节进行了系统分析与总结，成品见图~\ref{fig: example_3}。
 
 
     % 换页
@@ -317,20 +316,20 @@
         \end{minipage}
         \begin{minipage}[b]{0.32\linewidth}
             \includegraphics[width=\textwidth]{images/example_image_3.png}   
-            \captionof{figure}{你看个锤子看。}
+            \captionof{figure}{成品示意图。}
             \label{fig: example_3}
         \end{minipage}
     \end{figure}
 
 
     % 竞赛经历（找导师也可能看中这个，因为代表了一定实践能力，但是尽量对口吧，不要运动会都写进去了）
-    \section{\makebox[\widthof{\faTrophy}][c]{\color{NPU_Blue}{\faTrophy}}\quad 竞赛经历}
+    \section{\makebox[\widthof{\faTrophy}][c]{\color{SDU_Red}{\faTrophy}}\quad 竞赛经历}
     \vspace{-1em}           % table 前减一个1em会好看点
     \begin{table}[h!]
         \begin{tabularx}{\textwidth}{Xp{\widthof{第零负责人}}p{\widthof{国家级-第100名}}p{\widthof{2030年13月}}}
-            \textbf{2023年全国大学生无聊透顶比赛} & 第一负责人 & 国家级-第10名 & 2023年4月 \\
-            \textbf{2023年优质肛门大赛} & 个人参赛 & 国家级-一等奖 & 2023年8月\\
-            \textbf{2022年全国大学生提肛大赛} & 个人参赛 & 省级-一等奖 & 2022年12月\\
+            \textbf{全国大学生数学建模竞赛（示例）} & 第一负责人 & 国家级-一等奖 & 2023年4月 \\
+            \textbf{“互联网+”创新创业大赛（示例）} & 个人参赛 & 国家级-一等奖 & 2023年8月\\
+            \textbf{全国大学生电子设计竞赛（示例）} & 个人参赛 & 省级-一等奖 & 2022年12月\\
             % 同理，可以自己加
         \end{tabularx}
     \end{table}
@@ -339,34 +338,43 @@
 
     \begin{table}[h!]
         \begin{tabularx}{\textwidth}{Xp{\widthof{第零负责人}}p{\widthof{国家级-第100名}}p{\widthof{2030年13月}}}
-            \textbf{2022年全国大学生交流大赛} & 技术负责人 & 省级-三等奖 & 2023年8月\\
+            \textbf{全国大学生软件设计大赛（示例）} & 技术负责人 & 省级-三等奖 & 2023年8月\\
         \end{tabularx}
     \end{table}
     \vspace{-1em}
-    (“鸡同鸭讲”系统——一款全新的乱套翻译软件)主要负责了\textbf{移动端(安卓\&IOS)软件开发}，\textbf{数据库建立与部署}，实现了低达\textbf{0.01\%的翻译准确率}。
+    （示例项目：多语言实时翻译软件）主要负责\textbf{移动端(Android\&iOS)应用开发}与\textbf{数据库设计与部署}，完成了核心功能的实现与测试，翻译准确率达到\textbf{95\%以上}。
 
     \begin{table}[h!]
         \begin{tabularx}{\textwidth}{Xp{\widthof{第零负责人}}p{\widthof{国家级-第100名}}p{\widthof{2030年13月}}}
-            \textbf{2022年全国大学生睡觉大赛} & 技术负责人 & 省级-一等奖 & 2023年4月\\
+            \textbf{全国大学生创新实践大赛（示例）} & 技术负责人 & 省级-一等奖 & 2023年4月\\
         \end{tabularx}
     \end{table}
     \vspace{-1em}
-    (基于躺姿的标准8小时睡眠理论研究)主要负责了\textbf{躺姿的设计}，枕头和床褥的选购。在队友的助眠协助下成功睡眠\textbf{8小时}。
+    （示例项目：智能健康监测系统）主要负责\textbf{硬件电路设计}与数据采集模块开发。在团队协作下完成了系统的整体搭建与功能验证。
 
 
     % 技能特长，上面写很多的话，这里就随便写点，反正上面都看出来了。上面写的不多的话，这里着重强调你会什么。
     % 哦，你找工作的话，这里多写点，记得对口，可以\textbf{}加粗。
     % 这里能吹牛皮就吹牛皮，但是确保面试的时候别露馅就行。
-    \section{\makebox[\widthof{\faWrench}][c]{\color{NPU_Blue}{\faWrench}}\quad 技能特长}
+    \section{\makebox[\widthof{\faWrench}][c]{\color{SDU_Red}{\faWrench}}\quad 技能特长}
     \vspace{0.5em}          % itemize 前加一个0.5em会好看点
     \begin{itemize}
-        \item 熟练提肛技巧
-        \item 在游戏中熟练使用C语言
-        \item 熟悉安卓环境下的游戏安装
-        \item 遇到困难会睡大觉
-        \item 饿了会吃饭
-        \item 尿急会上厕所
-        \item 没钱了会让你发工资
+        \item 熟练掌握 C/\Cpp、Python 等编程语言
+        \item 熟悉 Linux 开发环境与常用开发工具
+        \item 掌握常见机器学习与深度学习框架的使用
+        \item 具备良好的团队协作与沟通能力
+        \item 英语读写能力良好，可流畅阅读英文文献
+        \item 熟练使用 \LaTeX 进行文档排版
+    \end{itemize}
+
+
+    % 学生工作（社团、学生会、班委、志愿服务等，按需增删）
+    \section{\makebox[\widthof{\faUsers}][c]{\color{SDU_Red}{\faUsers}}\quad 学生工作}
+    \vspace{0.5em}          % itemize 前加一个0.5em会好看点
+    \begin{itemize}
+        \item 担任XX班 班长（示例），负责班级日常事务管理与师生沟通协调
+        \item 学生会XX部 副部长（示例），参与组织院级活动数场，统筹宣传与现场执行
+        \item 志愿者协会 干事（示例），累计参与志愿服务，获“优秀志愿者”称号
     \end{itemize}
 
 
@@ -375,7 +383,7 @@
 
 
     % 所获荣誉（这个看你想不想写了）
-    \section{\makebox[\widthof{\faStar}][c]{\color{NPU_Blue}{\faStar}}\quad 所获荣誉}
+    \section{\makebox[\widthof{\faStar}][c]{\color{SDU_Red}{\faStar}}\quad 所获荣誉}
     \vspace{-1em}           % multicols 前减一个1em会好看点
     \begin{multicols}{2}
         \begin{itemize}
@@ -390,7 +398,7 @@
 
     
     % 其他（也是看你想不想写）
-    \section{\makebox[\widthof{\faInfoCircle}][c]{\color{NPU_Blue}{\faInfoCircle}}\quad 其他}
+    \section{\makebox[\widthof{\faInfoCircle}][c]{\color{SDU_Red}{\faInfoCircle}}\quad 其他}
     \vspace{0.5em}          % itemize 前加一个0.5em会好看点
     \begin{itemize}
         \item 英语水平-CET6级xxx分
